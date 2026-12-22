@@ -13,3 +13,6 @@ Open a file with the button or by drag and drop; `?url=<file>` loads one from th
 GitHub Actions: `Build` (every push, uploads `dist/` as artifact) and `Release` (tag `v*` attaches the zipped site).
 
 Licence AGPL-3.0-or-later.
+
+## Online
+Published on GitHub Pages with every push to `main`: https://caco3.github.io/fcstd-viewer-web/ (workflow `Pages`). Files you open stay in your browser.
