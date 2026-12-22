@@ -9,6 +9,7 @@ npm run build     # static site in dist/ (relative paths: host it anywhere, any 
 ```
 
 Open a file with the button or by drag and drop; `?url=<file>` loads one from the same origin (or a CORS-enabled server).
-`fcstd-js` is referenced as `file:../fcstd-js` while the library is unpublished.
+`fcstd-js` is referenced as `file:../fcstd-js` while the library is unpublished: `tools/fetch-lib.sh` clones it next to this repository (version in `FCSTD_JS_REF`); CI does the same, with the optional secret `FCSTD_JS_TOKEN` while the library is private.
+GitHub Actions: `Build` (every push, uploads `dist/` as artifact) and `Release` (tag `v*` attaches the zipped site).
 
 Licence AGPL-3.0-or-later.

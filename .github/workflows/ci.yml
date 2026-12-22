@@ -1,0 +1,32 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Fetch the fcstd-js library (version in FCSTD_JS_REF)
+        env:
+          FCSTD_JS_TOKEN: ${{ secrets.FCSTD_JS_TOKEN }}
+        run: tools/fetch-lib.sh
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fcstd-viewer-web
+          path: dist/
+          if-no-files-found: error
