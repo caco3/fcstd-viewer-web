@@ -21,7 +21,7 @@
   main { flex: 1; display: flex; min-height: 0; }
   aside[hidden] { display: none; }
   aside { width: 280px; min-width: 180px; overflow: auto; background: var(--panel); border-right: 1px solid var(--line); padding: .4rem 0; resize: horizontal; }
-  #view { flex: 1; position: relative; min-width: 0; }
+  #view { --fcstd-bg: var(--bg); --fcstd-fg: var(--fg); --fcstd-muted: var(--muted); --fcstd-panel: var(--panel); --fcstd-border: var(--line); --fcstd-accent: var(--acc); flex: 1; position: relative; min-width: 0; }
   canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
   #status { position: absolute; left: .7rem; bottom: .5rem; color: var(--muted); font-size: 12px; pointer-events: none; }
   #status.busy::before { content: "⏳ "; }
@@ -44,22 +44,12 @@
   <button id="open" class="primary">Open…</button>
   <input id="file" type="file" accept=".fcstd,.FCStd" hidden>
   <span id="title"></span>
-  <span class="views">
-    <button data-view="iso">Iso</button><button data-view="front">Front</button><button data-view="back">Back</button>
-    <button data-view="top">Top</button><button data-view="bottom">Bottom</button><button data-view="left">Left</button><button data-view="right">Right</button>
-  </span>
-  <button id="fit">Fit</button>
-  <label class="chk"><input type="checkbox" id="edges" checked> Edges</label>
-  <label class="chk"><input type="checkbox" id="wire"> Wireframe</label>
-  <label class="chk"><input type="checkbox" id="light"> Light</label>
+  <label class="chk"><input type="checkbox" id="theme"> Light</label>
 </header>
 <main>
-  <aside id="tree" hidden></aside>
   <div id="view">
-    <canvas id="canvas"></canvas>
     <div id="hint">Drop a .FCStd file here or click “Open…”</div>
-    <div id="status"></div>
-  </div>
+      </div>
 </main>
 <script type="module" src="/src/main.js"></script>
 </body>
