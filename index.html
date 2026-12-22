@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FCStd Viewer</title>
+<style>
+  :root { --bg:#1b1e26; --panel:#232733; --fg:#d7dae0; --muted:#8a90a0; --acc:#4c8dff; --line:#313648; }
+  body.light { --bg:#eceff4; --panel:#fff; --fg:#222; --muted:#667; --acc:#2563eb; --line:#d5d9e2; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; font: 14px system-ui, sans-serif; background: var(--bg); color: var(--fg); }
+  body { display: flex; flex-direction: column; }
+  header { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; padding: .45rem .7rem; background: var(--panel); border-bottom: 1px solid var(--line); }
+  header h1 { font-size: 1rem; margin: 0 .5rem 0 0; }
+  #title { color: var(--muted); margin-right: auto; }
+  button { background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 5px; padding: .3rem .6rem; cursor: pointer; }
+  button:hover { border-color: var(--acc); }
+  button.primary { background: var(--acc); border-color: var(--acc); color: #fff; }
+  label.chk { display: inline-flex; gap: .3rem; align-items: center; color: var(--muted); cursor: pointer; }
+  .views { display: inline-flex; gap: 2px; }
+  main { flex: 1; display: flex; min-height: 0; }
+  aside[hidden] { display: none; }
+  aside { width: 280px; min-width: 180px; overflow: auto; background: var(--panel); border-right: 1px solid var(--line); padding: .4rem 0; resize: horizontal; }
+  #view { flex: 1; position: relative; min-width: 0; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  #status { position: absolute; left: .7rem; bottom: .5rem; color: var(--muted); font-size: 12px; pointer-events: none; }
+  #status.busy::before { content: "⏳ "; }
+  #hint { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); pointer-events: none; text-align: center; }
+  #hint.hide { display: none; }
+  body.drag #view { outline: 3px dashed var(--acc); outline-offset: -8px; }
+  ul { list-style: none; margin: 0; padding-left: 1rem; }
+  #tree > ul { padding-left: .4rem; }
+  .row { display: flex; align-items: center; gap: .35rem; padding: 1px .3rem; border-radius: 4px; }
+  .row.sel { background: color-mix(in srgb, var(--acc) 30%, transparent); }
+  .row.empty .lab { opacity: .45; }
+  .row.mixed input { opacity: .6; }
+  .sw { width: 10px; height: 10px; border-radius: 2px; border: 1px solid var(--line); flex: none; }
+  .lab { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
+</style>
+</head>
+<body>
+<header>
+  <h1>FCStd Viewer</h1>
+  <button id="open" class="primary">Open…</button>
+  <input id="file" type="file" accept=".fcstd,.FCStd" hidden>
+  <span id="title"></span>
+  <span class="views">
+    <button data-view="iso">Iso</button><button data-view="front">Front</button><button data-view="back">Back</button>
+    <button data-view="top">Top</button><button data-view="bottom">Bottom</button><button data-view="left">Left</button><button data-view="right">Right</button>
+  </span>
+  <button id="fit">Fit</button>
+  <label class="chk"><input type="checkbox" id="edges" checked> Edges</label>
+  <label class="chk"><input type="checkbox" id="wire"> Wireframe</label>
+  <label class="chk"><input type="checkbox" id="light"> Light</label>
+</header>
+<main>
+  <aside id="tree" hidden></aside>
+  <div id="view">
+    <canvas id="canvas"></canvas>
+    <div id="hint">Drop a .FCStd file here or click “Open…”</div>
+    <div id="status"></div>
+  </div>
+</main>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
