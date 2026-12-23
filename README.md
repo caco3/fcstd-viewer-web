@@ -16,3 +16,9 @@ Licence AGPL-3.0-or-later.
 
 ## Online
 Published on GitHub Pages with every push to `main`: https://caco3.github.io/fcstd-viewer-web/ (workflow `Pages`). Files you open stay in your browser.
+
+## To do
+
+- [ ] Follows the library: links and arrays, per-face colours, sketches, performance (see the to do list of [fcstd-js](https://github.com/caco3/fcstd-js#to-do)).
+- [ ] Remember the last used options (edges, wireframe, light theme).
+- [ ] Pin `FCSTD_JS_REF` to a library release.
