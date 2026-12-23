@@ -11,7 +11,12 @@ Built on the library [fcstd-js](https://github.com/caco3/fcstd-js), which also l
 
 Open a file with the button or by drag and drop; `?url=<file>` loads one from the same origin (or a CORS-enabled server).
 
+The options (edges, wireframe, light theme) are remembered. Converted shapes are kept in the browser's IndexedDB, so a
+file opens faster the next time; clearing the site data removes both. Shapes are only kept over https or on localhost.
+
 ## Development
+
+This library is developed with AI assistance (Claude), reviewed and tested by the author.
 
 ```
 tools/fetch-lib.sh  # clones fcstd-js next to this repository if it is not there (version in FCSTD_JS_REF)
@@ -30,10 +35,10 @@ npm run build       # static site in dist/ (relative paths: host it anywhere, an
 
 ## To do
 
-- [ ] Remember the last used options (edges, wireframe, light theme).
-- [ ] Keep converted shapes in the browser (library option `persistentCache`), so a file opens faster the next time.
-- [ ] Pin `FCSTD_JS_REF` to the library release `v0.1.0` (now `main`).
-- [ ] First release of this viewer (tag `v0.1.0`).
+- [x] Remember the last used options (edges, wireframe, light theme).
+- [x] Keep converted shapes in the browser (library option `persistentCache`), so a file opens faster the next time.
+- [x] Pin `FCSTD_JS_REF` to the library release `v0.1.0` (was `main`).
+- [x] First release of this viewer (tag `v0.1.0`).
 
 ## Licence
 
