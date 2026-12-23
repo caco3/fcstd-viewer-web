@@ -7,12 +7,6 @@ Standalone web viewer for FreeCAD `.FCStd` files. Static files only: everything 
 Built on the library [fcstd-js](https://github.com/caco3/fcstd-js), which also lists
 [what is shown and what is not](https://github.com/caco3/fcstd-js#what-it-shows).
 
-## Nextcloud
-
-To open `.FCStd` files stored in Nextcloud, install [FreeCADViewerNC](https://github.com/caco3/FreeCADViewerNC): the same 3D view
-inside Nextcloud Files, with thumbnails. It also follows links into other FreeCAD files, which this page cannot do as it
-loads a single file.
-
 ## Use
 
 Open a file with the button or by drag and drop; `?url=<file>` loads one from the same origin (or a CORS-enabled server).
