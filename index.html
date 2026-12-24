@@ -36,14 +36,29 @@
   .row.mixed input { opacity: .6; }
   .sw { width: 10px; height: 10px; border-radius: 2px; border: 1px solid var(--line); flex: none; }
   .lab { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
+  a { color: var(--acc); }
+  #source { font-size: 12px; }
+  dialog { width: min(640px, 94vw); height: min(720px, 90vh); padding: 0; background: var(--panel); color: var(--fg); border: 1px solid var(--line); border-radius: 8px; }
+  dialog[open] { display: flex; flex-direction: column; }
+  dialog::backdrop { background: #0008; }
+  dialog input { flex: 1; min-width: 0; font: inherit; background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 5px; padding: .3rem .6rem; }
+  dialog nav, dialog p, dialog footer { padding: .3rem .7rem; margin: 0; }
+  dialog p, dialog footer { color: var(--muted); font-size: 12px; }
+  dialog p:empty, dialog nav:empty { display: none; }
+  dialog ul { flex: 1; overflow: auto; margin: 0; padding: .3rem .7rem; }
+  dialog li button { display: flex; width: 100%; gap: .5rem; text-align: left; border-color: transparent; background: none; overflow-wrap: anywhere; }
+  dialog li button.folder::before { content: "📁"; }
+  dialog li small { margin-left: auto; color: var(--muted); white-space: nowrap; }
 </style>
 </head>
 <body>
 <header>
   <h1>FCStd Viewer</h1>
   <button id="open" class="primary">Open…</button>
-  <input id="file" type="file" accept=".fcstd,.FCStd" hidden>
+  <input id="file" type="file" accept=".fcstd,.FCStd" multiple hidden>
+  <button id="libraryOpen">Parts library…</button>
   <span id="title"></span>
+  <a id="source" target="_blank" rel="noopener" hidden>FreeCAD-library, CC-BY 3.0</a>
   <label class="chk"><input type="checkbox" id="theme"> Light</label>
 </header>
 <main>
@@ -51,6 +66,13 @@
     <div id="hint">Drop a .FCStd file here or click “Open…”</div>
       </div>
 </main>
+<dialog id="library" aria-label="Parts library">
+  <header><input type="search" placeholder="Search parts, e.g. M8 hex nut" aria-label="Search parts"><button data-close>Close</button></header>
+  <nav></nav>
+  <p></p>
+  <ul></ul>
+  <footer>Parts from <a href="https://github.com/FreeCAD/FreeCAD-library" target="_blank" rel="noopener">FreeCAD-library</a>, <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC-BY 3.0</a>, by their authors</footer>
+</dialog>
 <script type="module" src="/src/main.js"></script>
 </body>
 </html>

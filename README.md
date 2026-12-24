@@ -11,8 +11,18 @@ Built on the library [fcstd-js](https://github.com/caco3/fcstd-js), which also l
 
 Open a file with the button or by drag and drop; `?url=<file>` loads one from the same origin (or a CORS-enabled server).
 
+A file that links into other documents (`App::Link`) shows them if they can be read:
+
+- with `?url=`, they are fetched from the same server, at the paths the links give;
+- from disk, select or drop them together with the file. A browser cannot read the folder around a chosen file, so they
+  are matched by name, and the file that none of the others links to is shown.
+
 The options (edges, wireframe, light theme) are remembered. Converted shapes are kept in the browser's IndexedDB, so a
 file opens faster the next time; clearing the site data removes both. Shapes are only kept over https or on localhost.
+
+**Parts library…** browses and searches the FreeCAD parts of
+[FreeCAD-library](https://github.com/FreeCAD/FreeCAD-library) (CC-BY 3.0, by their authors). Only when you use it, the
+list is fetched from the GitHub API and the chosen part from GitHub; the address then names the part and can be shared.
 
 ## Development
 
@@ -37,8 +47,9 @@ npm run build       # static site in dist/ (relative paths: host it anywhere, an
 
 - [x] Remember the last used options (edges, wireframe, light theme).
 - [x] Keep converted shapes in the browser (library option `persistentCache`), so a file opens faster the next time.
-- [x] Pin `FCSTD_JS_REF` to the library release `v0.1.0` (was `main`).
+- [x] Pin `FCSTD_JS_REF` to a library release (now `v0.1.2`, was `main`).
 - [x] First release of this viewer (tag `v0.1.0`).
+- [x] Show linked documents (library option `resolve`).
 
 ## Licence
 
