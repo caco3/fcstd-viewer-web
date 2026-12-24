@@ -36,11 +36,13 @@ $('view').addEventListener('change', () => ui.scene && save(ui.scene.settings))
 
 // only the file asked for last is shown, however long the others take to arrive
 let latest = 0
-async function show(buffer, name) {
+async function show(buffer, name, path = name, linked = () => null) {
 	$('title').textContent = name
 	$('hint').hidden = true
+	readLinked = linked
 	try {
-		await ui.load(buffer)
+		// linked documents are named relative to the path of the document that links them
+		await ui.load(buffer, { path })
 	} catch {
 		// the widget shows the message
 	}
@@ -51,14 +53,45 @@ function setSource(url) {
 	$('source').hidden = !page
 	if (page) $('source').href = page
 }
-async function openFile(f) {
+const baseName = (path) => path.split('/').pop()
+
+// Of several files chosen together, the one to show: the first that none of the others links to.
+// A browser gives no folders for chosen files, so they are matched by name.
+async function mainFile(files) {
+	const linked = new Set()
+	for (const file of files) {
+		const note = (path) => {
+			linked.add(baseName(path))
+			return null
+		}
+		// a file that cannot be read is reported when it is shown
+		await parseFcstd(await file.arrayBuffer(), { resolve: note }).catch(() => {})
+	}
+	return files.find((f) => !linked.has(f.name)) || files[0]
+}
+
+async function openFiles(list) {
+	const files = [...list]
+	if (!files.length) return
 	const mine = ++latest
-	const buffer = await f.arrayBuffer()
+	const byName = new Map(files.map((f) => [f.name, f]))
+	const main = files.length > 1 ? await mainFile(files) : files[0]
+	const buffer = await main.arrayBuffer()
 	if (mine !== latest) return
 	setSource(null)
 	history.replaceState(null, '', location.pathname)
-	show(buffer, f.name)
+	show(buffer, main.name, main.name, (path) => byName.get(baseName(path))?.arrayBuffer())
 }
+
+// The path of a link comes from the file and is not to be trusted: only .FCStd files on the server of the opened file
+const fromServer = (address) => async (path) => {
+	const parts = path.split('/')
+	// ".." is left over when a link goes above the root of the server
+	if (parts.some((p) => p === '' || p === '.' || p === '..') || !/\.fcstd$/i.test(path)) return null
+	const response = await fetch(new URL(parts.map(encodeURIComponent).join('/'), new URL('/', address)))
+	return response.ok ? response.arrayBuffer() : null
+}
+
 async function openUrl(url) {
 	const mine = ++latest
 	const name = decodeURIComponent(url.split('/').pop().split('?')[0])
@@ -70,17 +103,33 @@ async function openUrl(url) {
 		const buffer = await r.arrayBuffer()
 		if (mine !== latest) return
 		setSource(url)
-		show(buffer, name)
+		// r.url is the full address, after redirects
+		const path = new URL(r.url).pathname.split('/').filter(Boolean).map(decodeURIComponent).join('/')
+		show(buffer, name, path, fromServer(r.url))
 	} catch (e) {
-		if (mine === latest) $('title').textContent = 'Error: ' + e.message
+		if (mine === latest) $('title').textContent = 'Error: ' + (e instanceof TypeError ? 'not reachable, or the server does not allow loading it (CORS)' : e.message)
 	}
 }
 
-const openLibrary = mountLibrary($('library'), (url) => {
+// opens an address chosen in the page
+function pickUrl(url) {
 	// so that the address can be shared
 	history.replaceState(null, '', '?url=' + encodeURIComponent(url))
 	openUrl(url)
+}
+
+const urlInput = $('urlDialog').querySelector('input')
+$('urlOpen').addEventListener('click', () => {
+	$('urlDialog').showModal()
+	urlInput.select()
 })
+$('urlDialog').querySelector('[data-close]').addEventListener('click', () => $('urlDialog').close())
+$('urlDialog').querySelector('form').addEventListener('submit', () => {
+	// the page of a file on GitHub cannot be loaded from here, the file behind it can
+	pickUrl(urlInput.value.trim().replace(/^https:\/\/github\.com\/([^/]+\/[^/]+)\/(?:blob|raw)\//, 'https://raw.githubusercontent.com/$1/'))
+})
+
+const openLibrary = mountLibrary($('library'), pickUrl)
 $('libraryOpen').addEventListener('click', openLibrary)
 $('open').addEventListener('click', () => $('file').click())
 $('file').addEventListener('change', (e) => openFiles(e.target.files))
@@ -92,6 +141,9 @@ addEventListener('dragleave', () => document.body.classList.remove('drag'))
 addEventListener('drop', (e) => {
 	e.preventDefault()
 	document.body.classList.remove('drag')
+	// a file opened behind a dialog would not be seen
+	$('library').close()
+	$('urlDialog').close()
 	openFiles(e.dataTransfer.files)
 })
 $('theme').addEventListener('change', (e) => {

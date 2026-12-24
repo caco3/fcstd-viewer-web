@@ -49,6 +49,10 @@
   dialog li button { display: flex; width: 100%; gap: .5rem; text-align: left; border-color: transparent; background: none; overflow-wrap: anywhere; }
   dialog li button.folder::before { content: "📁"; }
   dialog li small { margin-left: auto; color: var(--muted); white-space: nowrap; }
+  #urlDialog { height: auto; }
+  #urlDialog form { display: flex; flex-direction: column; gap: .5rem; padding: .7rem; }
+  #urlDialog p { padding: 0; }
+  #urlDialog div { align-self: end; }
 </style>
 </head>
 <body>
@@ -56,6 +60,7 @@
   <h1>FCStd Viewer</h1>
   <button id="open" class="primary">Open…</button>
   <input id="file" type="file" accept=".fcstd,.FCStd" multiple hidden>
+  <button id="urlOpen">Open URL…</button>
   <button id="libraryOpen">Parts library…</button>
   <span id="title"></span>
   <a id="source" target="_blank" rel="noopener" hidden>FreeCAD-library, CC-BY 3.0</a>
@@ -66,6 +71,13 @@
     <div id="hint">Drop a .FCStd file here or click “Open…”</div>
       </div>
 </main>
+<dialog id="urlDialog" aria-label="Open URL">
+  <form method="dialog">
+    <input type="url" required placeholder="https://…/part.FCStd" aria-label="Address of a .FCStd file">
+    <p>The server must allow other sites to load the file (CORS). Links to files on GitHub work.</p>
+    <div><button type="button" data-close>Cancel</button> <button class="primary">Open</button></div>
+  </form>
+</dialog>
 <dialog id="library" aria-label="Parts library">
   <header><input type="search" placeholder="Search parts, e.g. M8 hex nut" aria-label="Search parts"><button data-close>Close</button></header>
   <nav></nav>

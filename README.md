@@ -4,12 +4,22 @@ Standalone web viewer for FreeCAD `.FCStd` files. Static files only: everything 
 
 **Try it: https://caco3.github.io/fcstd-viewer-web/**
 
+![The viewer showing a model of a kids' play room, with the object tree](docs/screenshot.png)
+
 Built on the library [fcstd-js](https://github.com/caco3/fcstd-js), which also lists
 [what is shown and what is not](https://github.com/caco3/fcstd-js#what-it-shows).
 
 ## Use
 
-Open a file with the button or by drag and drop; `?url=<file>` loads one from the same origin (or a CORS-enabled server).
+Open a file in one of these ways:
+
+- **Open…** or drag and drop, for a file on your computer;
+- **Open URL…** (or `?url=<file>`), for a file on the same server or on one that allows other sites to load it (CORS).
+  Links to files on GitHub work;
+- **Parts library…**, see below.
+
+Rotate, pan and zoom with the mouse. Switch objects on and off in the object tree, pick a standard view, or show edges
+or wireframe in the toolbar.
 
 A file that links into other documents (`App::Link`) shows them if they can be read:
 
