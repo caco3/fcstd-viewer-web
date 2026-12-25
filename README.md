@@ -1,6 +1,6 @@
 # CAD Viewer 3D (web)
 
-Standalone web viewer for FreeCAD, STEP and STL files. Static files only: everything runs in the browser, the file never
+Standalone web viewer for FreeCAD, STEP, STL and 3MF files. Static files only: everything runs in the browser, the file never
 leaves it. It was called fcstd-viewer-web up to version 0.2.
 
 **Try it: https://caco3.github.io/CADViewer3D-web/**
@@ -11,7 +11,8 @@ leaves it. It was called fcstd-viewer-web up to version 0.2.
 | --- | --- | --- |
 | FreeCAD | `.FCStd` | the saved geometry with the object tree, colours, transparency and visibility |
 | STEP | `.step`, `.stp` | the assembly structure, names and colours |
-| STL (binary or text) | `.stl` | a single mesh without colour |
+| STL (binary or text) | `.stl` | a single mesh without colour, with edge lines |
+| 3MF | `.3mf` | the objects with their names, units and colours, with edge lines |
 
 The same viewer for Nextcloud: [CAD Viewer 3D](https://github.com/caco3/CADViewer3D).
 
@@ -29,7 +30,8 @@ Open a file in one of these ways:
   Links to files on GitHub work;
 - Load directly from the **[FreeCAD-library](https://github.com/FreeCAD/FreeCAD-library)**, see below.
 
-Rotate, pan and zoom with the mouse. Switch objects on and off in the object tree, pick a standard view, or show edges
+Rotate, pan and zoom with the mouse. A click on an object's box in the object tree goes from shown to see-through
+to hidden. You can also pick a standard view, or show edges
 or wireframe in the toolbar.
 
 A file that links into other documents (`App::Link`) shows them if they can be read:

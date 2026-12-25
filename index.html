@@ -61,7 +61,7 @@
 <header>
   <h1>CAD Viewer 3D</h1>
   <button id="open" class="primary">Open…</button>
-  <input id="file" type="file" accept=".fcstd,.FCStd,.step,.stp,.stl" multiple hidden>
+  <input id="file" type="file" accept=".fcstd,.FCStd,.step,.stp,.stl,.3mf" multiple hidden>
   <button id="urlOpen">Open URL…</button>
   <button id="libraryOpen">Open from FreeCAD-library</button>
   <span id="title"></span>
@@ -73,12 +73,12 @@
 </header>
 <main>
   <div id="view">
-    <div id="hint"><div>Drop a file here or click “Open…”<br><small>FreeCAD (.FCStd) · STEP (.step, .stp) · STL (.stl)</small></div></div>
+    <div id="hint"><div>Drop a file here or click “Open…”<br><small>FreeCAD (.FCStd) · STEP (.step, .stp) · STL (.stl) · 3MF (.3mf)</small></div></div>
       </div>
 </main>
 <dialog id="urlDialog" aria-label="Open URL">
   <form method="dialog">
-    <input type="url" required placeholder="https://…/part.step" aria-label="Address of a FreeCAD, STEP or STL file">
+    <input type="url" required placeholder="https://…/part.step" aria-label="Address of a FreeCAD, STEP, STL or 3MF file">
     <p>The server must allow other sites to load the file (CORS). Links to files on GitHub work.</p>
     <div><button type="button" data-close>Cancel</button> <button class="primary">Open</button></div>
   </form>
