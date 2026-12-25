@@ -16,7 +16,7 @@ Open a file in one of these ways:
 - **Open…** or drag and drop, for a file on your computer;
 - **Open URL…** (or `?url=<file>`), for a file on the same server or on one that allows other sites to load it (CORS).
   Links to files on GitHub work;
-- **Parts library…**, see below.
+- Load directly from the **[FreeCAD-library](https://github.com/FreeCAD/FreeCAD-library)**, see below.
 
 Rotate, pan and zoom with the mouse. Switch objects on and off in the object tree, pick a standard view, or show edges
 or wireframe in the toolbar.
@@ -30,7 +30,7 @@ A file that links into other documents (`App::Link`) shows them if they can be r
 The options (edges, wireframe, light theme) are remembered. Converted shapes are kept in the browser's IndexedDB, so a
 file opens faster the next time; clearing the site data removes both. Shapes are only kept over https or on localhost.
 
-**Parts library…** browses and searches the FreeCAD parts of
+**Open from FreeCAD-library** browses and searches the FreeCAD parts of
 [FreeCAD-library](https://github.com/FreeCAD/FreeCAD-library) (CC-BY 3.0, by their authors). Only when you use it, the
 list is fetched from the GitHub API and the chosen part from GitHub; the address then names the part and can be shared.
 
