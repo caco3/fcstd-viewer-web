@@ -1,8 +1,19 @@
-# fcstd-viewer-web
+# CAD Viewer 3D (web)
 
-Standalone web viewer for FreeCAD `.FCStd` files. Static files only: everything runs in the browser, the file never leaves it.
+Standalone web viewer for FreeCAD, STEP and STL files. Static files only: everything runs in the browser, the file never
+leaves it. It was called fcstd-viewer-web up to version 0.2.
 
-**Try it: https://caco3.github.io/fcstd-viewer-web/**
+**Try it: https://caco3.github.io/CADViewer3D-web/**
+
+## Supported file types
+
+| Type | Extensions | What you see |
+| --- | --- | --- |
+| FreeCAD | `.FCStd` | the saved geometry with the object tree, colours, transparency and visibility |
+| STEP | `.step`, `.stp` | the assembly structure, names and colours |
+| STL (binary or text) | `.stl` | a single mesh without colour |
+
+The same viewer for Nextcloud: [CAD Viewer 3D](https://github.com/caco3/CADViewer3D).
 
 ![The viewer showing a model of a kids' play room, with the object tree](docs/screenshot.png)
 

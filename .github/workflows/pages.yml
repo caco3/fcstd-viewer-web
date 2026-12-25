@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# Publishes the viewer on GitHub Pages (https://caco3.github.io/fcstd-viewer-web/) with every push to main.
+# Publishes the viewer on GitHub Pages (https://caco3.github.io/CADViewer3D-web/) with every push to main.
 name: Pages
 
 on:
