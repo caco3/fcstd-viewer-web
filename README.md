@@ -57,7 +57,7 @@ npm run build       # static site in dist/ (relative paths: host it anywhere, an
 
 - [x] Remember the last used options (edges, wireframe, light theme).
 - [x] Keep converted shapes in the browser (library option `persistentCache`), so a file opens faster the next time.
-- [x] Pin `FCSTD_JS_REF` to a library release (now `v0.1.2`, was `main`).
+- [x] Pin `FCSTD_JS_REF` to a library release (now `v0.2.1`, was `main`).
 - [x] First release of this viewer (tag `v0.1.0`).
 - [x] Show linked documents (library option `resolve`).
 
