@@ -49,7 +49,7 @@ list is fetched from the GitHub API and the chosen part from GitHub; the address
 
 ## Development
 
-This library is developed with AI assistance (Claude), reviewed and tested by the author.
+This viewer is developed with AI assistance (Claude), reviewed and tested by the author.
 
 ```
 tools/fetch-lib.sh  # clones fcstd-js next to this repository if it is not there (version in FCSTD_JS_REF)
@@ -70,7 +70,7 @@ npm run build       # static site in dist/ (relative paths: host it anywhere, an
 
 - [x] Remember the last used options (edges, wireframe, light theme).
 - [x] Keep converted shapes in the browser (library option `persistentCache`), so a file opens faster the next time.
-- [x] Pin `FCSTD_JS_REF` to a library release (now `v0.2.1`, was `main`).
+- [x] Pin `FCSTD_JS_REF` to a library release (was `main`).
 - [x] First release of this viewer (tag `v0.1.0`).
 - [x] Show linked documents (library option `resolve`).
 
